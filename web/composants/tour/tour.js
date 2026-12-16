@@ -31,3 +31,10 @@ export function ajouterAppel(tour, event) {
   appel.textContent = `${event.outil} : En cours`;
   tour.querySelector(".message-assistant").before(appel);
 }
+
+export function completerAppel(tour, evenement) {
+  const appel = tour.querySelector(`.appel[data-id="${evenement.id}"]`);
+  if (!appel) return;
+  const etat = evenement.statut === "execute" ? "Exécuté" : "Refusé";
+  appel.textContent = `${evenement.outil} : ${etat}`;
+}

@@ -1,6 +1,6 @@
 import { listerFiches, ouvrirConversation, poserQuestion } from "./api.js";
 import { envoyerAvecEntree, remplirFiches } from "./composants/formulaire/formulaire.js";
-import { afficherErreur, afficherReponse, ajouterAppel, tourConversation } from "./composants/tour/tour.js";
+import { afficherErreur, afficherReponse, ajouterAppel, completerAppel, tourConversation } from "./composants/tour/tour.js";
 
 const formulaire = document.querySelector("#formulaire");
 const question = document.querySelector("#question");
@@ -36,6 +36,9 @@ function suivreEvenement(tour, evenement) {
       break;
     case "reponse":
       afficherReponse(tour, evenement.texte);
+      break;
+    case "resultat":
+      completerAppel(tour, evenement);
       break;
     case "erreur":
       afficherErreur(tour, evenement.message);
