@@ -23,3 +23,11 @@ export function afficherErreur(tour, message) {
   tour.querySelector(".reponse").append(erreur);
   tour.querySelector(".message-assistant").removeAttribute("aria-busy");
 }
+
+export function ajouterAppel(tour, event) {
+  const appel = document.createElement("p");
+  appel.className = "appel";
+  appel.dataset.id = event.id;
+  appel.textContent = `${event.outil} : En cours`;
+  tour.querySelector(".message-assistant").before(appel);
+}
